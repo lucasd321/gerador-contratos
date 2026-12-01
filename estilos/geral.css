@@ -1,0 +1,214 @@
+/* Estilos gerais e layout principal */
+* {
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    margin: 0;
+    background: #f4f6f9;
+    color: #222;
+}
+
+/* Cabeçalho e abas */
+header {
+    background: #1e3a5f;
+    color: #fff;
+    padding: 20px;
+    text-align: center;
+}
+
+header h1 {
+    margin: 0 0 5px;
+    font-size: 1.6rem;
+}
+
+header p {
+    margin: 0 0 15px;
+    opacity: 0.85;
+    font-size: 0.95rem;
+}
+
+.tabs {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.tab-btn {
+    background: rgba(255, 255, 255, 0.15);
+    color: #fff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.tab-btn.active,
+.tab-btn:hover {
+    background: #fff;
+    color: #1e3a5f;
+}
+
+/* Conteúdo principal */
+.container {
+    max-width: 1100px;
+    margin: 20px auto;
+    padding: 0 15px;
+}
+
+.aba {
+    display: none;
+}
+
+.aba.ativa {
+    display: block;
+}
+
+/* Cards */
+.card {
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    margin-bottom: 20px;
+    overflow-x: auto;
+}
+
+.card h2 {
+    margin-top: 0;
+    color: #1e3a5f;
+    font-size: 1.2rem;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 8px;
+}
+
+/* Formulários */
+.grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    font-size: 0.85rem;
+    margin-bottom: 4px;
+    color: #444;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 0.95rem;
+}
+
+.acoes-form {
+    margin-top: 12px;
+    display: flex;
+    gap: 10px;
+}
+
+/* Botões */
+button {
+    padding: 8px 14px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.btn-primario {
+    background: #1e3a5f;
+    color: #fff;
+}
+
+.btn-secundario {
+    background: #6c757d;
+    color: #fff;
+}
+
+.btn-sucesso {
+    background: #198754;
+    color: #fff;
+}
+
+.btn-perigo {
+    background: #dc3545;
+    color: #fff;
+}
+
+.btn-mini {
+    padding: 5px 8px;
+    font-size: 0.8rem;
+    margin-right: 4px;
+    margin-bottom: 4px;
+}
+
+/* Tabelas */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    font-size: 0.9rem;
+}
+
+th,
+td {
+    border-bottom: 1px solid #e5e5e5;
+    padding: 10px 8px;
+    text-align: left;
+}
+
+th {
+    background: #f8f9fa;
+    color: #1e3a5f;
+}
+
+/* Etiquetas e alertas */
+.badge {
+    padding: 3px 8px;
+    border-radius: 12px;
+    font-size: 0.78rem;
+    font-weight: bold;
+    display: inline-block;
+}
+
+.badge-ok {
+    background: #d1e7dd;
+    color: #0f5132;
+}
+
+.badge-erro {
+    background: #f8d7da;
+    color: #842029;
+}
+
+.alerta {
+    padding: 12px 16px;
+    border-radius: 6px;
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+
+.alerta.ok {
+    background: #d1e7dd;
+    color: #0f5132;
+}
+
+.alerta.erro {
+    background: #f8d7da;
+    color: #842029;
+}
+
+.oculto {
+    display: none !important;
+}

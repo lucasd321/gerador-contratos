@@ -1,0 +1,14 @@
+<!-- Modal de revisão e impressão do contrato -->
+<div id="modal-contrato" class="modal oculto">
+    <div class="modal-conteudo">
+        <div class="modal-topo no-print">
+            <h3>Revisão do Contrato</h3>
+            <div>
+                <button class="btn-sucesso" onclick="gerarPDF()">Gerar PDF / Imprimir</button>
+                <button class="btn-primario" onclick="simularAssinaturaEletronica()">Enviar p/ Assinatura Eletrônica</button>
+                <button class="btn-perigo" onclick="fecharModal()">Fechar</button>
+            </div>
+        </div>
+        <article id="documento-contrato" class="folha-a4"></article>
+    </div>
+</div>

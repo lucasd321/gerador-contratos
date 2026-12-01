@@ -1,0 +1,67 @@
+<!-- Aba de Contratos -->
+<section id="aba-contratos" class="aba ativa">
+    <div class="card">
+        <h2>Novo / Editar Contrato de Locação</h2>
+        <form id="form-contrato">
+            <input type="hidden" id="contrato-id">
+            <div class="grid-2">
+                <div>
+                    <label for="contrato-locador">Locador (Proprietário)</label>
+                    <select id="contrato-locador" required></select>
+                </div>
+                <div>
+                    <label for="contrato-locatario">Locatário (Inquilino)</label>
+                    <select id="contrato-locatario" required></select>
+                </div>
+                <div>
+                    <label for="contrato-imovel">Imóvel e Finalidade</label>
+                    <select id="contrato-imovel" required></select>
+                </div>
+                <div>
+                    <label for="contrato-modalidade">Modalidade de Assinatura</label>
+                    <select id="contrato-modalidade">
+                        <option value="Eletrônica">Eletrônica (Serviço de Assinatura)</option>
+                        <option value="Física">Física (Impressão)</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="contrato-status">Status do Contrato (Ciclo de Vida)</label>
+                    <select id="contrato-status">
+                        <option value="Rascunho">Rascunho</option>
+                        <option value="Cláusulas aplicadas">Cláusulas aplicadas</option>
+                        <option value="Em revisão">Em revisão</option>
+                        <option value="PDF gerado">PDF gerado</option>
+                        <option value="Aguardando assinatura física">Aguardando assinatura física</option>
+                        <option value="Aguardando assinatura eletrônica">Aguardando assinatura eletrônica</option>
+                        <option value="Assinado">Assinado</option>
+                        <option value="Cancelado">Cancelado</option>
+                    </select>
+                </div>
+            </div>
+            <label for="contrato-adaptadas">Cláusulas Específicas / Adaptadas (Opcional)</label>
+            <textarea id="contrato-adaptadas" rows="3" placeholder="Ex: Isenção do primeiro mês para reforma, permissão de animais..."></textarea>
+            <div class="acoes-form">
+                <button type="submit" class="btn-primario">Salvar Contrato</button>
+                <button type="button" class="btn-secundario" onclick="limparForm('contrato')">Limpar / Cancelar</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="card">
+        <h2>Contratos Cadastrados</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Locador</th>
+                    <th>Locatário</th>
+                    <th>Imóvel (Finalidade)</th>
+                    <th>Status</th>
+                    <th>Assinatura</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody id="lista-contratos"></tbody>
+        </table>
+    </div>
+</section>

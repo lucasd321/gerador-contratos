@@ -1,0 +1,45 @@
+<!-- Aba de Cláusulas Padrão -->
+<section id="aba-clausulas" class="aba">
+    <div class="card">
+        <h2>Cadastrar / Editar Cláusula Padrão</h2>
+        <form id="form-clausula">
+            <input type="hidden" id="clausula-id">
+            <div class="grid-2">
+                <div>
+                    <label for="clausula-titulo">Título da Cláusula</label>
+                    <input type="text" id="clausula-titulo" required>
+                </div>
+                <div>
+                    <label for="clausula-tipo">Aplicação (Tipo)</label>
+                    <select id="clausula-tipo">
+                        <option value="Geral">Geral (Todos os contratos)</option>
+                        <option value="Residencial">Residencial</option>
+                        <option value="Comercial">Comercial</option>
+                    </select>
+                </div>
+            </div>
+            <label for="clausula-texto">Texto da Cláusula</label>
+            <textarea id="clausula-texto" rows="3" required></textarea>
+            <div class="acoes-form">
+                <button type="submit" class="btn-primario">Salvar Cláusula</button>
+                <button type="button" class="btn-secundario" onclick="limparForm('clausula')">Limpar</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="card">
+        <h2>Cláusulas Cadastradas</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Título</th>
+                    <th>Tipo</th>
+                    <th>Texto</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody id="lista-clausulas"></tbody>
+        </table>
+    </div>
+</section>

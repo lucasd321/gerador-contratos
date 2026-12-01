@@ -1,0 +1,54 @@
+<!-- Aba de Pessoas -->
+<section id="aba-pessoas" class="aba">
+    <div class="card">
+        <h2>Cadastrar / Editar Pessoa</h2>
+        <form id="form-pessoa">
+            <input type="hidden" id="pessoa-id">
+            <div class="grid-2">
+                <div>
+                    <label for="pessoa-nome">Nome Completo</label>
+                    <input type="text" id="pessoa-nome" required>
+                </div>
+                <div>
+                    <label for="pessoa-documento">CPF / CNPJ</label>
+                    <input type="text" id="pessoa-documento" placeholder="000.000.000-00" required>
+                </div>
+                <div>
+                    <label for="pessoa-papel">Papel</label>
+                    <select id="pessoa-papel">
+                        <option value="LOCADOR">Locador</option>
+                        <option value="LOCATARIO">Locatário</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="pessoa-aprovada">Ficha Cadastral Aprovada?</label>
+                    <select id="pessoa-aprovada">
+                        <option value="1">Sim - Aprovada</option>
+                        <option value="0">Não - Pendente / Reprovada</option>
+                    </select>
+                </div>
+            </div>
+            <div class="acoes-form">
+                <button type="submit" class="btn-primario">Salvar Pessoa</button>
+                <button type="button" class="btn-secundario" onclick="limparForm('pessoa')">Limpar</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="card">
+        <h2>Pessoas Cadastradas</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Nome</th>
+                    <th>Documento</th>
+                    <th>Papel</th>
+                    <th>Ficha Cadastral</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody id="lista-pessoas"></tbody>
+        </table>
+    </div>
+</section>
