@@ -1,24 +1,20 @@
 <?php
-// Classe Locador que herda os atributos e métodos de Pessoa
+//herda id, nome e documento da classe Pessoa (dono do imóvel)
 
 require_once __DIR__ . '/Pessoa.php';
 
 class Locador extends Pessoa
 {
-    public function __construct(?int $id, string $nome, string $documento)
-    {
-        parent::__construct($id, $nome, $documento);
-    }
-
     public function getPapel(): string
     {
         return 'LOCADOR';
     }
 
+    //não tem construtor propio porque herda de Pessoa
+
     public function toArray(): array
     {
-        return array_merge(parent::toArray(), [
-            'ficha_aprovada' => 1,
-        ]);
+        // retorna dados de pessoa e ficha aprovada
+        return parent::toArray() + ['ficha_aprovada' => 1];
     }
 }

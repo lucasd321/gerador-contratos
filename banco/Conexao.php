@@ -1,18 +1,19 @@
 <?php
-// Classe que faz a conexão PDO e criação do banco
+// irá abrir uma conexão com o banco
+// cria tudo no primeiro acesso
 
 class Conexao
 {
-    private const HOST = 'localhost';
+    private const HOST    = 'localhost';
     private const USUARIO = 'root';
-    private const SENHA = ''; // Padrão do XAMPP
-    private const BANCO = 'bd_contratos';
+    private const SENHA   = ''; 
+    private const BANCO   = 'bd_contratos';
 
-    private static ?PDO $instancia = null;
+    // guardar a conexão
+    private static ?PDO $instancia = null; //? antes da variavel pode ser nula
 
-    private function __construct()
-    {
-    }
+    // construtor privado para que new Conexao() seja feita apenas aqui
+    private function __construct() {}
 
     public static function obterConexao(): PDO
     {
@@ -20,16 +21,18 @@ class Conexao
             return self::$instancia;
         }
 
+        // conecta no mysql usando pdo
         $pdo = new PDO(
             'mysql:host=' . self::HOST . ';charset=utf8mb4',
             self::USUARIO,
             self::SENHA,
             [
-                PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
-                PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+                PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION, // exceção se algum SQL falhar
+                PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC, // retorna resultados como array com nome da coluna
             ]
         );
 
+        // cria o banco se ainda não existir e seleciona ele para uso
         $banco = self::BANCO;
         $pdo->exec("CREATE DATABASE IF NOT EXISTS `{$banco}` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci");
         $pdo->exec("USE `{$banco}`");
@@ -41,6 +44,7 @@ class Conexao
         return self::$instancia;
     }
 
+    // cria as tabelas necessárias + a tabela intermediária contrato_clausula
     private static function criarTabelas(PDO $pdo): void
     {
         $pdo->exec("
@@ -90,6 +94,7 @@ class Conexao
         ");
     }
 
+    // insere alguns registros de exemplo
     private static function inserirDadosIniciais(PDO $pdo): void
     {
         if ((int)$pdo->query("SELECT COUNT(*) FROM pessoa")->fetchColumn() > 0) {
@@ -98,12 +103,12 @@ class Conexao
 
         $pdo->exec("
             INSERT INTO pessoa (nome, documento, papel, ficha_aprovada) VALUES
-            ('Carlos Silva', '111.222.333-44', 'LOCADOR', 1),
-            ('Ana Souza', '555.444.777-88', 'LOCATARIO', 1),
-            ('João Pereira (Pendente)', '999.888.777-66', 'LOCATARIO', 0);
+            ('Cícero Costa Amigo', '111.222.333-44', 'LOCADOR', 1),
+            ('Dr Dr Wesley', '555.444.777-88', 'LOCATARIO', 1),
+            ('Lucas Daniel', '999.888.777-66', 'LOCATARIO', 0);
 
             INSERT INTO imovel (endereco, finalidade, valor_aluguel) VALUES
-            ('Rua das Flores, 123 - Centro, Patrocínio/MG', 'Residencial', 1500.00),
+            ('Rua Silvestre Moreira, 123 - Santa Terezinha, Patrocínio/MG', 'Residencial', 1500.00),
             ('Av. Rui Barbosa, 450 - Sala 02, Patrocínio/MG', 'Comercial', 3200.00);
 
             INSERT INTO clausula (titulo, texto, tipo) VALUES
@@ -116,9 +121,7 @@ class Conexao
             (1, 2, 1, 'Aguardando assinatura eletrônica', 'Eletrônica', 'Permitido animal de estimação de pequeno porte no imóvel.');
 
             INSERT INTO contrato_clausula (contrato_id, clausula_id) VALUES
-            (1, 1),
-            (1, 2),
-            (1, 3);
+            (1, 1), (1, 2), (1, 3);
         ");
     }
 }

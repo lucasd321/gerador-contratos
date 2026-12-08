@@ -1,37 +1,27 @@
 <?php
-// Classe Locatario que herda de Pessoa e controla a aprovação cadastral
+//herda id, nome e documento da classe Pessoa e adiciona o controle de ficha cadastral aprovada (inquilino)
 
 require_once __DIR__ . '/Pessoa.php';
 
 class Locatario extends Pessoa
 {
-    private bool $fichaAprovada;
-
-    public function __construct(?int $id, string $nome, string $documento, bool $fichaAprovada = false)
-    {
+    public function __construct(
+        ?int $id,
+        string $nome,
+        string $documento,
+        private bool $fichaAprovada = false
+    ) {
+        // envia id, nome e documento para o construtor da classe pai (Pessoa)
         parent::__construct($id, $nome, $documento);
-        $this->fichaAprovada = $fichaAprovada;
     }
 
-    public function isFichaAprovada(): bool
-    {
-        return $this->fichaAprovada;
-    }
-
-    public function setFichaAprovada(bool $fichaAprovada): void
-    {
-        $this->fichaAprovada = $fichaAprovada;
-    }
-
-    public function getPapel(): string
-    {
-        return 'LOCATARIO';
-    }
+    public function isFichaAprovada(): bool { return $this->fichaAprovada; }
+    public function getPapel(): string { return 'LOCATARIO'; }
 
     public function toArray(): array
     {
-        return array_merge(parent::toArray(), [
+        return parent::toArray() + [
             'ficha_aprovada' => $this->fichaAprovada ? 1 : 0,
-        ]);
+        ];
     }
 }

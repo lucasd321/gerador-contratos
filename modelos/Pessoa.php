@@ -1,51 +1,25 @@
 <?php
-// Será utilizada para Locador e Locatario
+// classe abstrata para Locador e Locatario.
 
 abstract class Pessoa
 {
-    private ?int $id;
-    private string $nome;
-    private string $documento;
+    // no php 8 construtor já cria os atributos dá classe
+    public function __construct(
+        private ?int $id, //? pode ser nulo
+        private string $nome,
+        private string $documento
+    ) {}
 
-    public function __construct(?int $id, string $nome, string $documento)
-    {
-        $this->id = $id;
-        $this->nome = $nome;
-        $this->documento = $documento;
-    }
+    //getters e setters
+    public function getId(): ?int { return $this->id; }
+    public function setId(?int $id): void { $this->id = $id; }
+    public function getNome(): string { return $this->nome; }
+    public function getDocumento(): string { return $this->documento; }
 
-    public function getId(): ?int
-    {
-        return $this->id;
-    }
-
-    public function setId(?int $id): void
-    {
-        $this->id = $id;
-    }
-
-    public function getNome(): string
-    {
-        return $this->nome;
-    }
-
-    public function setNome(string $nome): void
-    {
-        $this->nome = $nome;
-    }
-
-    public function getDocumento(): string
-    {
-        return $this->documento;
-    }
-
-    public function setDocumento(string $documento): void
-    {
-        $this->documento = $documento;
-    }
-
+    //papel (LOCADOR ou LOCATARIO)
     abstract public function getPapel(): string;
 
+    // transforma o objeto em array 
     public function toArray(): array
     {
         return [
