@@ -9,8 +9,11 @@ const dados = {
     contratos: []
 };
 
-async function requisitar(entidade, metodo = 'GET', corpo = null, id = null) {
-    const url = `${URL_ROTAS}?entidade=${entidade}` + (id ? `&id=${id}` : '');
+async function requisitar(entidade, metodo = 'GET', corpo = null, id = null, acao = null) {
+    let url = `${URL_ROTAS}?entidade=${entidade}`;
+    if (id) url += `&id=${id}`;
+    if (acao) url += `&acao=${acao}`;
+
     const opcoes = {
         method: metodo,
         headers: { 'Content-Type': 'application/json' }

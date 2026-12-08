@@ -76,13 +76,18 @@ function editarContrato(id) {
     window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-function visualizarContrato(id) {
-    contratoAtual = dados.contratos.find(c => c.id == id);
-    if (!contratoAtual) return;
+async function visualizarContrato(id) {
+    try {
+        // Executa aplicarClausulas() e revisarContrato() no back-end OO
+        const resposta = await requisitar('contratos', 'PUT', null, id, 'revisar');
+        contratoAtual = resposta.contrato;
+        carregarTudo();
+    } catch (err) {
+        mostrarAlerta(err.message, 'erro');
+        return;
+    }
 
-    const clausulasAplicaveis = dados.clausulas.filter(
-        cl => cl.tipo === 'Geral' || cl.tipo === contratoAtual.imovel_finalidade
-    );
+    const clausulasAplicaveis = Array.isArray(contratoAtual.clausulas) ? contratoAtual.clausulas : [];
 
     const dataHoje = new Date().toLocaleDateString('pt-BR', {
         day: '2-digit',
@@ -127,8 +132,14 @@ function visualizarContrato(id) {
 
 async function gerarPDF() {
     if (contratoAtual) {
-        await requisitar('contratos', 'PUT', { ...contratoAtual, status: 'PDF gerado' }, contratoAtual.id);
-        carregarTudo();
+        try {
+            const resposta = await requisitar('contratos', 'PUT', null, contratoAtual.id, 'gerarPDF');
+            contratoAtual = resposta.contrato;
+            carregarTudo();
+        } catch (err) {
+            mostrarAlerta(err.message, 'erro');
+            return;
+        }
     }
     window.print();
 }
@@ -136,13 +147,18 @@ async function gerarPDF() {
 async function simularAssinaturaEletronica() {
     if (!contratoAtual) return;
 
-    await requisitar('contratos', 'PUT', {
-        ...contratoAtual,
-        modalidade_assinatura: 'Eletrônica',
-        status: 'Aguardando assinatura eletrônica'
-    }, contratoAtual.id);
-
-    mostrarAlerta('Contrato encaminhado ao Serviço de Assinatura Eletrônica! Status atualizado.');
-    fecharModal();
-    carregarTudo();
+    try {
+        const resposta = await requisitar(
+            'contratos',
+            'PUT',
+            { modalidade_assinatura: 'Eletrônica' },
+            contratoAtual.id,
+            'assinar'
+        );
+        mostrarAlerta(resposta.mensagem);
+        fecharModal();
+        carregarTudo();
+    } catch (err) {
+        mostrarAlerta(err.message, 'erro');
+    }
 }

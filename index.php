@@ -6,10 +6,10 @@ if (isset($_GET['entidade'])) {
     exit;
 }
 
-require_once __DIR__ . '/banco/conexao.php';
+require_once __DIR__ . '/banco/Conexao.php';
 
 try {
-    obterConexao();
+    Conexao::obterConexao();
 } catch (PDOException $e) {
     die(
         '<h2>Erro ao conectar ao MySQL</h2>'
